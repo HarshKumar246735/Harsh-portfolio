@@ -1,6 +1,6 @@
 export const LINKS = {
   github: "https://github.com/HarshKumar246735",
-  linkedin: "https://www.linkedin.com/in/h%C3%A0rsh-singh-b70bb1377/",
+  linkedin: "https://www.linkedin.com/in/harsh-kumar-b70bb1377/",
   email: "mailto:hkharsh246735@gmail.com",
   phone: "tel:+916396196495",
   resume: "/resume.pdf",
