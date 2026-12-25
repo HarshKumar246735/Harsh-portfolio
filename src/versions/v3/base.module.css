@@ -1,0 +1,195 @@
+/* V3, "Blue Door". Night navy, sky blue and ivory. Newsreader for headings,
+   Inter for text, Space Mono for small labels, a pen script for the signature.
+
+   LIVE below means the same as LIVE in useScene.js: the page plays with the
+   scrolling. Outside of it, everything is a plain page. */
+
+@property --k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+body:has(.root) {
+  --edge: clamp(20px, 4.2vw, 72px);
+  --switcher-top: 20px;
+  --switcher-left: calc(var(--edge) + 92px);
+  --switcher-top-compact: 14px;
+  --switcher-left-compact: 14px;
+  --switcher-ink: #f4efe6;
+  --switcher-surface: #131a3a;
+  --switcher-accent: #7fb2ff;
+  background: #05060f;
+}
+
+.root {
+  --night: #05060f;
+  --ivory: #f4efe6;
+  --ink: #0c1434;
+  --sky: #8dbbff;
+  --blue: #0b57ee;
+  --glow:
+    radial-gradient(70vw 60svh at 0% 100%, rgb(92 112 222 / 0.34), transparent 70%),
+    radial-gradient(60vw 50svh at 100% 0%, rgb(70 74 176 / 0.36), transparent 70%);
+  position: relative;
+  overflow-x: clip;
+  background: var(--night);
+  color: var(--ivory);
+  font: 400 16px/1.6 var(--font-text), sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.root :is(h1, h2, h3) {
+  color: inherit;
+  font-family: var(--font-serif), serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.root :is(button, a) {
+  color: inherit;
+}
+
+.root :focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 4px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.label::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentcolor;
+  content: "";
+}
+
+.arrow {
+  width: 14px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.signature {
+  display: inline-block;
+  padding-right: 0.3em;
+  font: 400 52px/0.9 var(--font-pen), cursive;
+  letter-spacing: 0;
+}
+
+/* A light pill with a round arrow button in it. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px 22px 5px 5px;
+  border-radius: 99px;
+  background: var(--ivory);
+  color: var(--ink) !important;
+  font-size: 15px;
+  line-height: 1.3;
+  transition: background-color 0.25s;
+}
+
+.pill > span:first-child {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ivory);
+  transition: transform 0.3s, background-color 0.25s;
+}
+
+.pill:hover {
+  background: #fff;
+}
+
+.pill:hover > span:first-child {
+  background: var(--blue);
+  transform: translateX(2px);
+}
+
+.pill:focus-visible {
+  outline-color: var(--sky) !important;
+}
+
+/* A page playing on a screen (see Screen). */
+.screen {
+  display: block;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #10152e;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: pan var(--pan-time) ease-in-out infinite alternate;
+}
+
+@keyframes pan {
+  0%,
+  12% {
+    transform: none;
+  }
+  88%,
+  100% {
+    transform: translateY(var(--pan));
+  }
+}
+
+/* Every section is a stage in a taller block. A dome rises over the section
+   before it, which stays where it is (see useScene). */
+.section {
+  position: relative;
+  scroll-margin-top: 0;
+}
+
+.stage {
+  position: relative;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .dome {
+    margin-top: -100svh;
+    overflow: clip;
+    box-shadow: 0 -14px 0 rgb(141 187 255 / 0.32);
+  }
+}

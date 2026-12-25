@@ -1,0 +1,82 @@
+.contact {
+  z-index: 6;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 74px var(--edge) 0;
+  background:
+    radial-gradient(38vw 46svh at 50% 48%, rgb(88 130 190 / 0.42), transparent 75%),
+    var(--glow), var(--night);
+  text-align: center;
+}
+
+.label {
+  justify-content: center;
+  color: var(--sky);
+}
+
+.middle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 40px;
+}
+
+.middle h2 {
+  font-size: clamp(56px, 9.4vw, 168px);
+  line-height: 0.96;
+}
+
+.middle h2 em {
+  color: var(--sky);
+}
+
+.middle > p {
+  margin: 24px 0 30px;
+  color: rgb(244 239 230 / 0.84);
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+
+.middle ul {
+  display: flex;
+  gap: 28px;
+  margin: 28px 0 34px;
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.middle ul a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 6px;
+}
+
+.middle ul a:hover,
+.footer a:hover {
+  color: var(--sky);
+}
+
+.signature {
+  color: var(--sky);
+  font-size: clamp(64px, 6vw, 96px);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px;
+  border-top: 1px solid rgb(244 239 230 / 0.14);
+  color: rgb(244 239 230 / 0.72);
+  font: 400 11px/1.6 var(--font-label), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

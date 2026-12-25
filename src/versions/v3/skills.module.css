@@ -1,0 +1,152 @@
+/* Skills as a pile of balls (see balls.js). */
+
+.skills {
+  z-index: 4;
+  background: #f4eee2;
+  color: var(--ink);
+}
+
+.stage {
+  padding-block: 80px;
+  background: radial-gradient(60vw 60svh at 30% 20%, #fffdf6, transparent 75%), #f1eadc;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px 40px;
+  padding-inline: var(--edge);
+}
+
+.head h2 {
+  margin-top: 18px;
+  font-size: clamp(38px, 4.8vw, 80px);
+}
+
+.head em {
+  color: var(--blue);
+}
+
+.legend {
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+.legend [data-group]::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ball);
+  box-shadow: inset 0 0 0 1px var(--rim, transparent);
+  content: "";
+}
+
+.hint {
+  color: rgb(12 20 52 / 0.7);
+}
+
+.stage [data-group] {
+  --ball: #141c44;
+  --name: #fff;
+}
+
+.stage [data-group="front"] {
+  --ball: #8dbbf5;
+  --name: #0c1434;
+}
+
+.stage [data-group="core"] {
+  --ball: #fbf8f0;
+  --name: #0c1434;
+  --rim: rgb(12 20 52 / 0.28);
+}
+
+.box {
+  --ball-size: clamp(60px, calc(4.7vw + 6.2svh), 156px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+  padding-inline: var(--edge);
+}
+
+.box li {
+  display: grid;
+  gap: 6%;
+  place-content: center;
+  place-items: center;
+  width: calc(var(--ball-size) * var(--size));
+  height: calc(var(--ball-size) * var(--size));
+  padding: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, rgb(255 255 255 / 0.28), transparent 55%), var(--ball);
+  box-shadow: inset 0 0 0 1px var(--rim, transparent);
+  color: var(--name);
+  font-size: clamp(10px, calc(var(--ball-size) * 0.145), 16px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.box img {
+  width: calc(var(--ball-size) * 0.32);
+  height: auto;
+  pointer-events: none;
+}
+
+.box img[data-ink] {
+  filter: brightness(0);
+  opacity: 0.86;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .skills {
+    height: 245svh;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    padding-block: 74px 0;
+  }
+
+  .box {
+    position: relative;
+    display: block;
+    flex: 1;
+    margin-top: 0;
+    padding: 0;
+    overflow: clip;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .box li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    cursor: grab;
+    will-change: transform;
+  }
+
+  .box[data-dropped] li {
+    visibility: visible;
+  }
+
+  .box li[data-held] {
+    z-index: 1;
+    cursor: grabbing;
+  }
+}

@@ -1,0 +1,250 @@
+/* The theatre: big screens on a dark, shiny floor. */
+
+.work {
+  z-index: 2;
+}
+
+.stage {
+  padding-block: 80px;
+  background: var(--glow), var(--night);
+}
+
+.label {
+  padding-inline: var(--edge);
+  color: var(--sky);
+}
+
+.screening,
+.counter,
+.floor,
+.mirror,
+.current {
+  display: none;
+}
+
+/* A plain page shows the screens in a row to swipe. */
+.row {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 0 var(--edge) 20px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.card {
+  flex: none;
+  width: min(82vw, 560px);
+  scroll-margin-left: var(--edge);
+  scroll-snap-align: start;
+}
+
+.screen {
+  position: relative;
+  border-radius: 10px;
+}
+
+.caption h3 {
+  font-size: clamp(27px, 2.5vw, 40px);
+}
+
+.caption > p {
+  color: rgb(244 239 230 / 0.82);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.kind {
+  margin-bottom: 6px;
+  color: var(--sky);
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgb(244 239 230 / 0.26);
+  border-radius: 99px;
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.open:hover {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.under {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-top: 20px;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .work {
+    height: calc(200svh + var(--count) * 62svh);
+  }
+
+  .stage {
+    --width: min(50vw, 88svh);
+    --top: max(15.5svh, 122px);
+    padding: 0;
+  }
+
+  .label,
+  .screening,
+  .counter {
+    position: absolute;
+    top: 74px;
+  }
+
+  .screening {
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(244 239 230 / 0.72);
+    font: 400 10px/1.4 var(--font-label), monospace;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    translate: -50%;
+  }
+
+  .screening span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sky);
+    animation: lamp 1.8s ease-in-out infinite;
+  }
+
+  @keyframes lamp {
+    50% {
+      opacity: 0.15;
+    }
+  }
+
+  .counter {
+    right: var(--edge);
+    display: block;
+    color: rgb(244 239 230 / 0.62);
+    font: 400 11px/1 var(--font-label), monospace;
+  }
+
+  .counter strong {
+    color: var(--ivory);
+    font: 400 24px/1 var(--font-serif), serif;
+  }
+
+  /* The screens that swing past are taller than the middle one. They fade out
+     before they reach the labels. */
+  .hall {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(transparent 102px, #000 calc(var(--top) - 2px));
+  }
+
+  .row {
+    position: absolute;
+    top: var(--top);
+    left: calc(50% - var(--width) / 2);
+    display: block;
+    width: var(--width);
+    height: calc(var(--width) * 0.625);
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    perspective: calc(var(--width) * 2.1);
+    perspective-origin: 50% 62%;
+  }
+
+  .card {
+    position: absolute;
+    inset: 0;
+    width: auto;
+  }
+
+  .screen {
+    box-shadow: 0 0 90px -20px rgb(160 196 255 / 0.4);
+  }
+
+  /* Screens that are not in the middle are darker. */
+  .screen::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #03040b;
+    opacity: var(--dim, 0);
+    content: "";
+  }
+
+  .mirror {
+    position: absolute;
+    top: calc(100% + 3px);
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    opacity: calc(0.42 - var(--dim, 0) * 0.4);
+    mask-image: linear-gradient(transparent 66%, rgb(0 0 0 / 0.9));
+    pointer-events: none;
+    transform: scaleY(-1);
+  }
+
+  .floor {
+    position: absolute;
+    inset: calc(var(--top) + var(--width) * 0.625) 0 0;
+    display: block;
+    background:
+      radial-gradient(46vw 30svh at 50% 0%, rgb(150 182 255 / 0.36), transparent 75%),
+      linear-gradient(rgb(66 82 160 / 0.32), transparent 60%);
+  }
+
+  .under {
+    display: none;
+  }
+
+  .current {
+    position: absolute;
+    inset: auto var(--edge) clamp(24px, 5.5svh, 56px);
+    display: grid;
+    align-items: end;
+    gap: 12px 40px;
+    justify-items: start;
+    animation: caption 0.55s ease-out both;
+  }
+
+  @keyframes caption {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .current {
+      grid-template-columns: 0.38fr minmax(0, 380px) 1fr;
+    }
+
+    .open {
+      justify-self: end;
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    .stage {
+      --width: min(78vw, 70svh);
+      --top: 20svh;
+    }
+
+    .screening {
+      display: none;
+    }
+  }
+}

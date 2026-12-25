@@ -1,0 +1,463 @@
+/* The door. Layers shrink from the full screen into an arch by clipping, so
+   what is on them stays in place. "--k" goes from 0 (full screen) to 1 (arch). */
+
+.about {
+  z-index: 1;
+}
+
+.stage {
+  --arch-width: clamp(188px, max(25vw, 27svh), 400px);
+  --arch-height: min(64svh, var(--arch-width) * 1.62);
+  --arch-top: calc((100svh - var(--arch-height)) / 2 - 2svh);
+  --day: linear-gradient(170deg, #5f9cf0, #8fc0ef 45%, #bfe3e6);
+  background: var(--glow), var(--night);
+}
+
+.sheet {
+  position: relative;
+  padding: 90px var(--edge);
+  border-radius: 28px 28px 0 0;
+  background: linear-gradient(#0a4fe6, #3d7be6 45%, #8fb4ec);
+}
+
+.dawn {
+  display: none;
+}
+
+.why {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.why h2 {
+  margin: 14px 0 22px;
+  font-size: clamp(30px, 2.9vw, 46px);
+}
+
+.why > p:not(:first-child) {
+  color: #eaf3ff;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.why > span {
+  margin-top: 18px;
+}
+
+/* ---------- Numbers ---------- */
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 32px;
+  padding: 70px var(--edge);
+}
+
+.number strong {
+  display: block;
+  margin-bottom: 10px;
+  font: 400 clamp(34px, 4vw, 62px) / 1 var(--font-serif), serif;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.number > span {
+  display: block;
+  max-width: 220px;
+  color: rgb(244 239 230 / 0.78);
+  font: 400 11px/1.55 var(--font-label), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.number svg,
+.hint,
+.leaves,
+.light {
+  display: none;
+}
+
+/* ---------- About ---------- */
+
+.page {
+  position: relative;
+  display: grid;
+  gap: 32px;
+  padding: 80px var(--edge);
+  background: var(--day);
+  color: var(--ink);
+}
+
+.portrait {
+  position: relative;
+  align-self: center;
+  width: min(100%, 420px);
+  aspect-ratio: 0.72;
+  overflow: hidden;
+  border-radius: 999px 999px 6px 6px;
+  background: radial-gradient(circle at 50% 30%, #2f7bff, #0a48d4 75%);
+  box-shadow: 0 30px 60px -30px rgb(12 40 110 / 0.7);
+}
+
+.portrait img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 78%;
+  translate: -49%;
+}
+
+.story {
+  align-self: center;
+}
+
+.rule::after {
+  flex: 1;
+  height: 1px;
+  background: rgb(12 20 52 / 0.24);
+  content: "";
+}
+
+.story h2 {
+  margin: 22px 0 24px;
+  font-size: clamp(28px, 3.9vw, 64px);
+  line-height: 1.07;
+}
+
+.story h2 em {
+  color: #0a3fc2;
+}
+
+.story > p:not(:first-child) {
+  max-width: 620px;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.6;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+  margin-top: 34px;
+}
+
+.facts strong {
+  display: block;
+  font: 400 clamp(19px, 1.7vw, 28px) / 1.2 var(--font-serif), serif;
+  letter-spacing: -0.02em;
+}
+
+.facts span {
+  display: block;
+  margin-top: 5px;
+  color: rgb(12 20 52 / 0.78);
+  font: 400 11px/1.5 var(--font-label), monospace;
+  letter-spacing: 0.04em;
+}
+
+.anchor {
+  position: absolute;
+  bottom: 100%;
+}
+
+@media (min-width: 56rem) {
+  .page {
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 120px);
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+
+  .facts span {
+    max-width: 170px;
+  }
+}
+
+/* ---------- LIVE ---------- */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .about {
+    height: 570svh;
+  }
+
+  .sheet,
+  .page {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    clip-path: inset(
+      calc(var(--k) * var(--arch-top)) calc(var(--k) * (50% - var(--arch-width) / 2))
+        calc(var(--k) * (100svh - var(--arch-top) - var(--arch-height)))
+        calc(var(--k) * (50% - var(--arch-width) / 2)) round
+        calc((1 - var(--k)) * 28px + var(--k) * var(--arch-width) / 2)
+        calc((1 - var(--k)) * 28px + var(--k) * var(--arch-width) / 2) 0 0
+    );
+  }
+
+  .sheet {
+    z-index: 2;
+    padding: 0;
+  }
+
+  .dawn {
+    position: absolute;
+    top: var(--arch-top);
+    left: calc(50% - var(--arch-width) / 2);
+    display: block;
+    width: var(--arch-width);
+    height: var(--arch-height);
+    background: linear-gradient(195deg, #0a4fe6 12%, #3d86ea 48%, #a5dcdf 88%, #d5f0e2);
+  }
+
+  .why {
+    position: absolute;
+    top: calc(var(--arch-top) + var(--arch-height) * 0.19);
+    left: calc(50% - var(--arch-width) / 2);
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    width: var(--arch-width);
+    height: calc(var(--arch-height) * 0.76);
+    padding-inline: calc(var(--arch-width) * 0.14);
+  }
+
+  .why h2 {
+    margin: 12px 0 auto;
+    font-size: clamp(23px, 2.6vw, 42px);
+  }
+
+  .why > p:not(:first-child) {
+    color: var(--ink);
+    font-size: clamp(11.5px, 0.95vw, 15px);
+    line-height: 1.45;
+  }
+
+  .why > span {
+    margin-top: 18px;
+    color: var(--ink);
+    font-size: clamp(30px, 3vw, 46px);
+  }
+
+  .numbers {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+
+  .number {
+    position: absolute;
+    width: 40vw;
+  }
+
+  .number:nth-child(-n + 2) {
+    top: 9svh;
+  }
+
+  .number:nth-child(n + 3) {
+    bottom: 7svh;
+  }
+
+  .number:nth-child(odd) {
+    left: var(--edge);
+  }
+
+  .number:nth-child(even) {
+    right: var(--edge);
+  }
+
+  .number > span {
+    font-size: 10px;
+  }
+
+  .hint {
+    position: absolute;
+    top: calc(var(--arch-top) + var(--arch-height) + 18px);
+    display: block;
+    width: 100%;
+    color: rgb(244 239 230 / 0.7);
+    font: 400 10px/1.4 var(--font-label), monospace;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .page {
+    z-index: 3;
+    align-content: center;
+    padding-block: 64px 28px;
+  }
+
+  .light {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: #f8fcf6;
+    pointer-events: none;
+  }
+
+  /* Two halves of an arch, hinged on its sides. */
+  .leaves {
+    position: absolute;
+    z-index: 4;
+    top: var(--arch-top);
+    left: calc(50% - var(--arch-width) / 2);
+    display: flex;
+    visibility: hidden;
+    width: var(--arch-width);
+    height: var(--arch-height);
+    opacity: 0;
+    perspective: 1300px;
+    pointer-events: none;
+  }
+
+  .leaves span {
+    position: relative;
+    width: 50%;
+    background: linear-gradient(195deg, #0a4fe6 12%, #3d86ea 48%, #a5dcdf 88%, #d5f0e2);
+    background-size: 200% 100%;
+    transform-origin: 0 50%;
+  }
+
+  .leaves span:first-child {
+    border-radius: calc(var(--arch-width) / 2) 0 0;
+    box-shadow: inset -1px 0 rgb(5 20 70 / 0.35);
+  }
+
+  .leaves span:last-child {
+    border-radius: 0 calc(var(--arch-width) / 2) 0 0;
+    background-position: 100% 0;
+    box-shadow: inset 1px 0 rgb(255 255 255 / 0.3);
+    transform-origin: 100% 50%;
+  }
+
+  .leaves span::after {
+    position: absolute;
+    top: 55%;
+    right: 9px;
+    width: 3px;
+    height: 34px;
+    border-radius: 3px;
+    background: var(--ivory);
+    content: "";
+  }
+
+  .leaves span:last-child::after {
+    right: auto;
+    left: 9px;
+  }
+
+  .anchor {
+    top: calc((100% - 100svh) * 0.665);
+    bottom: auto;
+  }
+
+  /* Upright screens: everything has to fit under each other. */
+  .portrait {
+    width: auto;
+    height: 27svh;
+    justify-self: start;
+  }
+
+  .page {
+    gap: 2.4svh;
+  }
+
+  .story h2 {
+    margin: 1.6svh 0;
+    font-size: clamp(24px, min(7vw, 3.7svh), 44px);
+  }
+
+  .story > p:not(:first-child) {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .facts {
+    gap: 1.6svh 20px;
+    margin-top: 2.2svh;
+  }
+
+  @media (min-width: 56rem) {
+    .number {
+      width: 230px;
+    }
+
+    .number > span {
+      font-size: 11px;
+    }
+
+    .number:nth-child(-n + 2) {
+      top: calc(var(--arch-top) + var(--arch-height) * 0.1);
+    }
+
+    .number:nth-child(n + 3) {
+      top: calc(var(--arch-top) + var(--arch-height) * 0.6);
+      bottom: auto;
+    }
+
+    .number:nth-child(odd) {
+      left: 12vw;
+    }
+
+    .number:nth-child(even) {
+      right: auto;
+      left: calc(100% - 12vw - 230px);
+    }
+
+    /* A line from each number to the door. */
+    .number svg {
+      position: absolute;
+      top: 24px;
+      display: block;
+      width: max(0px, 50vw - var(--arch-width) / 2 - 12vw - 260px);
+      height: 60px;
+      overflow: visible;
+      fill: none;
+      stroke: rgb(244 239 230 / 0.6);
+      stroke-dasharray: 1;
+    }
+
+    .number:nth-child(n + 3) svg {
+      top: -32px;
+    }
+
+    .number:nth-child(odd) svg {
+      left: 244px;
+    }
+
+    .number:nth-child(even) svg {
+      right: calc(100% + 14px);
+    }
+
+    .portrait {
+      width: 100%;
+      height: auto;
+      max-height: 72svh;
+      justify-self: center;
+    }
+
+    .page {
+      gap: clamp(40px, 7vw, 120px);
+    }
+
+    .story h2 {
+      margin: 3svh 0;
+      font-size: clamp(30px, min(3.9vw, 7.2svh), 72px);
+    }
+
+    .story > p:not(:first-child) {
+      font-size: clamp(14px, 1.15vw, 18px);
+      line-height: 1.6;
+    }
+
+    .facts {
+      margin-top: 4.5svh;
+    }
+  }
+}

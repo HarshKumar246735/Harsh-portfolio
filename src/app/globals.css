@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-wide: 87.5rem;
+
+  --color-paper: #e9e6df;
+  --color-panel: #ebe9e2;
+  --color-ink: #191a17;
+  --color-heading: #08060d;
+  --color-muted: #666;
+  --color-leaf: #88b83d;
+  --color-lime: #c9f486;
+  --color-moss: #789c3a;
+  --color-mint: #43ff91;
+  --color-grass: #7ebe26;
+
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --font-terminal: "Courier New", monospace;
+
+  --animate-float-card: float-card 5s ease-in-out infinite;
+  --animate-hero-image: float-6 7s ease-in-out infinite;
+  --animate-float-slow: float-12 5s ease-in-out infinite;
+  --animate-float-label: float-8 4s ease-in-out infinite;
+  --animate-float-core: float-8 5s ease-in-out infinite;
+  --animate-float-tech: float-12 4s ease-in-out infinite;
+  --animate-particle: particle 5s ease-in-out infinite;
+  --animate-blink: blink 1.2s infinite;
+  --animate-cursor: cursor 0.8s infinite;
+  --animate-glow: glow 1.5s infinite;
+  --animate-node: node 4s ease-in-out infinite;
+  --animate-packet: packet 2.2s linear infinite;
+  --animate-scanner: scanner 2.8s linear infinite;
+  --animate-ring-out: ring-out 2.5s ease-out infinite;
+  --animate-grid-pan: grid-pan 18s linear infinite;
+  --animate-drift: drift 9s ease-in-out infinite alternate;
+  --animate-preview-bar: preview-bar 1.4s ease-in-out infinite;
+
+  /* Only transform and opacity: anything else is laid out again every frame. */
+  @keyframes float-card {
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+  @keyframes float-6 {
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes float-8 {
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes float-12 {
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes particle {
+    0%, 100% { transform: none; opacity: 0.25; }
+    50% { transform: translateY(-18px) scale(1.5); opacity: 0.8; }
+  }
+  @keyframes blink {
+    50% { transform: scale(0.6); opacity: 0.25; }
+  }
+  @keyframes cursor {
+    0%, 45% { opacity: 1; }
+    46%, 100% { opacity: 0; }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+  @keyframes node {
+    50% { transform: scale(1.04); }
+  }
+  @keyframes packet {
+    0% { transform: none; opacity: 0; }
+    10%, 90% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+  @keyframes scanner {
+    0% { transform: translateY(15%); opacity: 0; }
+    20%, 80% { opacity: 0.8; }
+    100% { transform: translateY(85%); opacity: 0; }
+  }
+  @keyframes ring-out {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+  @keyframes grid-pan {
+    to { transform: translateY(70px); }
+  }
+  @keyframes preview-bar {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
+  @keyframes drift {
+    to { transform: translate(100px, -70px) scale(1.1); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* The fixed line height is part of the design: small labels rely on it. */
+  body {
+    @apply overflow-x-hidden bg-paper text-center font-sans text-ink antialiased;
+    @apply text-base leading-[23.2px] tracking-[0.18px] lg:text-lg lg:leading-[26.1px];
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    @apply font-heading text-heading;
+  }
+
+  h3,
+  h4 {
+    @apply font-bold;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2f7df6;
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Version switcher (see VersionSwitcher) ----------
+   Where the pill sits and how it is colored. These values suit V1; every other
+   design sets its own on "body:has(.root)" in its stylesheet. "compact" is the
+   position while scrolling, in the empty margin next to the content. */
+@layer base {
+  :root {
+    --switcher-top: 83px;
+    --switcher-left: 20px;
+    --switcher-top-compact: 78px;
+    --switcher-left-compact: 12px;
+    --switcher-ink: #191a17;
+    --switcher-surface: #f7f5f0;
+    --switcher-accent: #7ba82f;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --switcher-top: 120px;
+      --switcher-left: 3.5vw;
+      --switcher-top-compact: 92px;
+      --switcher-left-compact: 16px;
+    }
+  }
+
+  /* Next to the "Hi, I'm" label, which starts at 7%. */
+  @media (min-width: 64rem) {
+    :root {
+      --switcher-top: 112px;
+      --switcher-left: calc(7% + 150px);
+    }
+  }
+}
+
+/* Changing the design fades the page over. Clicks go to the new page. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+}
+
+/* ---------- Build animation (see AgentLayer) ----------
+   These rules follow state set from script, or use ::highlight(), so they
+   cannot be written as utilities. */
+
+/* Set before the first paint, so blocks do not flash up before being built.
+   The hero photo is the largest thing on screen, so it never waits. */
+.agents-boot [data-build="true"]:not([data-agent]),
+[data-agent="pending"][data-build="true"] {
+  opacity: 0 !important;
+}
+
+/* Hover transitions must not slow down the moment a block appears. */
+[data-build="true"] {
+  transition-property: color, background-color, border-color, box-shadow,
+    transform, translate, scale, rotate;
+}
+
+[data-agent="active"][data-build="true"],
+[data-agent="shown"][data-build="true"] {
+  animation: agent-in 0.18s ease-out;
+}
+
+@keyframes agent-in {
+  from { opacity: 0; }
+}
+
+/* Letters that are not written yet, and the soft edge behind the cursor. */
+::highlight(agent-hidden) {
+  color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke-color: transparent;
+}
+
+::highlight(agent-edge) {
+  color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* Sections away from the screen are not laid out or animated. "auto" keeps
+   their real height once AgentLayer has measured them. */
+[data-agent-root] section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* The hero is painted first, on its own. The others follow one by one. */
+.hero-first [data-agent-root] section:not(#home):not([data-ready]) {
+  content-visibility: hidden;
+}
+
+.full-layout [data-agent-root] section:not(#home),
+[data-agent-root] section[data-measure]:not(#home) {
+  content-visibility: visible;
+}
+
+[data-away],
+[data-away] *,
+[data-away] *::before,
+[data-away] *::after {
+  animation-play-state: paused !important;
+}
+
+@media print {
+  [data-agent-root] section:not(#home) {
+    content-visibility: visible;
+  }
+
+  [data-build] {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

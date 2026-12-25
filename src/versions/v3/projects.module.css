@@ -1,0 +1,337 @@
+/* Inside the projects: a story on one side, a window that draws it on the
+   other. data-state is before, now or after. */
+
+.projects {
+  z-index: 3;
+}
+
+.stage {
+  padding-block: 80px;
+  background: var(--glow), #070a1c;
+}
+
+.label {
+  padding-inline: var(--edge);
+  color: var(--sky);
+}
+
+.list {
+  display: grid;
+  gap: 88px;
+  margin-top: 48px;
+}
+
+.project {
+  display: grid;
+  align-items: center;
+  gap: 36px clamp(40px, 6vw, 110px);
+  padding-inline: var(--edge);
+}
+
+.kind {
+  margin-bottom: 12px;
+  color: var(--sky);
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.story h3 {
+  font-size: clamp(38px, 4.4vw, 74px);
+}
+
+.line {
+  margin-top: 12px;
+  color: var(--sky);
+  font: italic 400 clamp(17px, 1.5vw, 24px) / 1.35 var(--font-serif), serif;
+}
+
+.steps {
+  display: grid;
+  gap: 18px;
+  max-width: 480px;
+  margin-top: 30px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.5;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 8px;
+  color: rgb(244 239 230 / 0.72);
+  font: 400 11px/1.4 var(--font-label), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dashes,
+.index {
+  display: none;
+}
+
+.tech {
+  margin-top: 24px;
+  color: rgb(244 239 230 / 0.72);
+  font: 400 11px/1.6 var(--font-label), monospace;
+  letter-spacing: 0.06em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.actions a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 5px 5px 20px;
+  border-radius: 99px;
+  background: rgb(160 180 255 / 0.2);
+  transition: background-color 0.2s;
+}
+
+.actions a:first-child:hover {
+  background: rgb(160 180 255 / 0.34);
+}
+
+.actions a:first-child span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.actions a:last-child {
+  text-decoration: underline;
+  text-decoration-color: rgb(244 239 230 / 0.35);
+  text-underline-offset: 5px;
+}
+
+.actions a:last-child:hover {
+  text-decoration-color: currentcolor;
+}
+
+.window {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f3eee4;
+  color: var(--ink);
+  box-shadow: 0 40px 110px -30px rgb(84 128 255 / 0.6);
+}
+
+.window > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 14px;
+  border-bottom: 1px solid rgb(12 20 52 / 0.09);
+}
+
+.window > p i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(12 20 52 / 0.16);
+}
+
+.window > p span {
+  margin-inline: auto;
+  padding-right: 36px;
+  color: rgb(12 20 52 / 0.66);
+  font: 400 10px/1 var(--font-label), monospace;
+  letter-spacing: 0.06em;
+}
+
+.drawing {
+  position: relative;
+  aspect-ratio: 1.62;
+  container-type: size;
+}
+
+@media (min-width: 56rem) {
+  .project {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  .projects {
+    height: calc(200svh + var(--steps) * 40svh);
+  }
+
+  .stage {
+    padding: 0;
+  }
+
+  .label {
+    position: absolute;
+    top: 74px;
+  }
+
+  .list {
+    display: block;
+    margin: 0;
+  }
+
+  .project {
+    position: absolute;
+    inset: 100px 0 64px;
+    align-content: center;
+    pointer-events: none;
+  }
+
+  .project:not([inert]) {
+    pointer-events: auto;
+  }
+
+  .story {
+    transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.4s;
+  }
+
+  .story[data-state="before"],
+  .story[data-state="after"] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(36px);
+  }
+
+  .story[data-state="before"] {
+    transform: translateY(-36px);
+  }
+
+  /* One step at a time, all in the same place. */
+  .steps {
+    margin-top: 3.4svh;
+  }
+
+  .steps li {
+    grid-area: 1 / 1;
+    transition: opacity 0.35s, transform 0.5s ease-out, visibility 0.35s;
+  }
+
+  .steps li:not([data-state="now"]) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+  }
+
+  .steps li[data-state="before"] {
+    transform: translateY(-12px);
+  }
+
+  .dashes {
+    display: flex;
+    gap: 6px;
+    margin-top: 3svh;
+  }
+
+  .dashes span {
+    width: 7px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgb(141 187 255 / 0.36);
+    transition: width 0.4s, background-color 0.4s;
+  }
+
+  .dashes span[data-done] {
+    width: 24px;
+    background: var(--sky);
+  }
+
+  /* The next window slides over the last one. */
+  .window {
+    transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s, filter 0.6s,
+      visibility 0.75s;
+  }
+
+  .window[data-state="after"] {
+    visibility: hidden;
+    transform: translateY(100svh);
+  }
+
+  .window[data-state="before"] {
+    visibility: hidden;
+    filter: brightness(0.35);
+    transform: translateY(-20px) scale(0.95);
+  }
+
+  .index {
+    position: absolute;
+    bottom: 26px;
+    left: var(--edge);
+    display: flex;
+    gap: clamp(14px, 2.4vw, 38px);
+    font: 400 11px/1.4 var(--font-label), monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .index button {
+    padding-block: 6px;
+    color: rgb(244 239 230 / 0.6);
+    transition: color 0.2s;
+  }
+
+  .index button span {
+    color: var(--sky);
+  }
+
+  .index button:hover,
+  .index [aria-current] {
+    color: var(--ivory);
+  }
+
+  @media (max-width: 55.99rem) {
+    .project {
+      inset: 96px 0 56px;
+      gap: 2.6svh;
+    }
+
+    .story h3 {
+      font-size: clamp(34px, 5.4svh, 52px);
+    }
+
+    .line {
+      margin-top: 6px;
+    }
+
+    .steps {
+      margin-top: 2svh;
+      font-size: 15px;
+    }
+
+    .dashes,
+    .actions {
+      margin-top: 1.8svh;
+    }
+
+    .tech {
+      display: none;
+    }
+
+    .index {
+      right: var(--edge);
+      justify-content: space-between;
+      font-size: 9.5px;
+      letter-spacing: 0;
+    }
+
+    .index button span {
+      display: none;
+    }
+
+    .drawing {
+      aspect-ratio: auto;
+      height: min(62vw, 31svh);
+    }
+  }
+}
