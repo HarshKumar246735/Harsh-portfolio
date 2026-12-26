@@ -71,8 +71,15 @@
   --rim: rgb(12 20 52 / 0.28);
 }
 
+.stage [data-group="cloud"] {
+  --ball: #d4e5fb;
+  --name: #0c1434;
+  --rim: rgb(12 20 52 / 0.16);
+}
+
+/* Sized so the 38 balls fill the box about as much as the first 26 did. */
 .box {
-  --ball-size: clamp(60px, calc(4.7vw + 6.2svh), 156px);
+  --ball-size: clamp(50px, calc(3.9vw + 5.1svh), 130px);
   display: flex;
   flex-wrap: wrap;
   gap: 10px;

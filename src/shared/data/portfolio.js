@@ -80,6 +80,18 @@ export const TECH_STACK = [
   ["GH", "GitHub"],
   ["VS", "VS Code"],
   ["P", "Postman"],
+  ["RX", "Redux"],
+  ["IO", "Socket.IO"],
+  ["RD", "Redis"],
+  ["AM", "AWS Amplify"],
+  ["▲", "Vercel"],
+  ["R", "Render"],
+  ["MA", "MongoDB Atlas"],
+  ["NE", "Neon"],
+  ["CL", "Cloudinary"],
+  ["GPT", "ChatGPT"],
+  ["✦", "Gemini"],
+  ["CC", "Claude Code"],
 ];
 
 export const FULL_STACK = [
@@ -87,13 +99,19 @@ export const FULL_STACK = [
     icon: "◈",
     title: "Frontend Development",
     text: "Building responsive, interactive and user-friendly interfaces for modern web applications.",
-    tags: ["HTML5", "CSS3", "JavaScript", "ES6+", "React.js", "Responsive Design", "DOM", "React Hooks", "Context API"],
+    tags: ["HTML5", "CSS3", "JavaScript", "ES6+", "React.js", "Redux", "React Hooks", "Context API", "Responsive Design", "DOM"],
   },
   {
     icon: "⌘",
     title: "Backend Development",
-    text: "Developing secure server-side applications, APIs and business logic for full stack applications.",
-    tags: ["Node.js", "Express.js", "REST APIs", "Middleware", "Authentication", "JWT", "WebSockets", "Error Handling"],
+    text: "Developing server-side applications, APIs and business logic for full stack applications.",
+    tags: ["Node.js", "Express.js", "REST APIs", "Middleware", "Error Handling"],
+  },
+  {
+    icon: "⇄",
+    title: "Real-Time & Caching",
+    text: "Pushing live updates to every user, and keeping frequent reads fast with an in-memory cache.",
+    tags: ["Socket.IO", "WebSockets", "Live Notifications", "Redis", "Caching"],
   },
   {
     icon: "◇",
@@ -103,9 +121,15 @@ export const FULL_STACK = [
   },
   {
     icon: "⚡",
-    title: "API & Authentication",
-    text: "Connecting frontend and backend systems through APIs with secure authentication and authorization.",
-    tags: ["REST API", "HTTP", "GET", "POST", "PUT", "DELETE", "JWT", "Authorization", "Postman"],
+    title: "API & Security",
+    text: "Connecting frontend and backend through APIs, with secure authentication, authorization and validation.",
+    tags: ["HTTP", "GET", "POST", "PUT", "DELETE", "JWT", "Authorization", "CORS", "HTTPS", "Input Validation", "Password Hashing"],
+  },
+  {
+    icon: "↗",
+    title: "Deployment & Cloud",
+    text: "Taking applications to production on managed hosting, cloud databases and media storage.",
+    tags: ["AWS Amplify", "Vercel", "Render", "MongoDB Atlas", "Neon", "Cloudinary", "Environment Variables", "Basic CI/CD"],
   },
   {
     icon: "⚙",
@@ -114,18 +138,18 @@ export const FULL_STACK = [
     tags: ["Git", "GitHub", "VS Code", "Postman", "npm", "Chrome DevTools", "REST Client"],
   },
   {
-    icon: "↗",
-    title: "Deployment & Security",
-    text: "Understanding the fundamentals required to make applications production-ready and secure.",
-    tags: ["Environment Variables", "CORS", "HTTPS", "Input Validation", "Password Hashing", "Deployment", "Hosting", "Basic CI/CD"],
+    icon: "✦",
+    title: "AI-Assisted Development",
+    text: "ChatGPT for research, descriptions and planning; Gemini for design ideas and images with its Nano Banana model; Claude Code for coding.",
+    tags: ["ChatGPT", "Gemini", "Nano Banana", "Claude Code"],
   },
 ];
 
 export const STACK_FLOW = [
-  { name: "Frontend", detail: "React.js" },
+  { name: "Frontend", detail: "React.js · Redux" },
   { name: "Backend", detail: "Node + Express" },
   { name: "Database", detail: "MongoDB / SQL" },
-  { name: "Deployment", detail: "Production" },
+  { name: "Deployment", detail: "Vercel · Render" },
 ];
 
 /* Shown by every design. "demo" is the deployed site that ProjectPreview

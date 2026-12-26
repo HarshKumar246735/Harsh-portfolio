@@ -133,6 +133,7 @@ export const SKILL_GROUPS = [
   { id: "data", name: "Languages · data" },
   { id: "front", name: "Frontend · tools" },
   { id: "core", name: "Backend · core" },
+  { id: "cloud", name: "Cloud · AI" },
 ];
 /* Logos are V2's (sources in public/v2/CREDITS.md). "ink" ones are drawn in one
    dark color, because their own would not show on the ball. */
@@ -154,12 +155,25 @@ const LOGOS = {
   "Node.js": { file: "nodejs" },
   "Express.js": { file: "express", ink: true },
   JWT: { file: "jwt", ink: true },
+  Redux: { file: "redux" },
+  "Socket.IO": { file: "socketio", ink: true },
+  Redis: { file: "redis" },
+  "AWS Amplify": { file: "amplify" },
+  Vercel: { file: "vercel", ink: true },
+  Render: { file: "render", ink: true },
+  "MongoDB Atlas": { file: "mongodb" },
+  Neon: { file: "neon" },
+  Cloudinary: { file: "cloudinary" },
+  ChatGPT: { file: "chatgpt", ink: true },
+  Gemini: { file: "gemini" },
+  "Claude Code": { file: "claude" },
 };
 const skills = (group, names) => names.map((name) => ({ name, group, logo: LOGOS[name] }));
 export const SKILLS = [
-  ...skills("data", ["JavaScript", "Python", "C", "SQL", "MongoDB", "MySQL", "PostgreSQL"]),
-  ...skills("front", ["React.js", "HTML5", "CSS3", "Responsive design", "Git", "GitHub", "Postman", "VS Code", "Android Studio"]),
-  ...skills("core", ["Node.js", "Express.js", "REST APIs", "JWT", "WebSockets", "DSA", "OOP", "DBMS", "Operating systems", "Networks"]),
+  ...skills("data", ["JavaScript", "Python", "C", "SQL", "MongoDB", "MySQL", "PostgreSQL", "Redis"]),
+  ...skills("front", ["React.js", "Redux", "HTML5", "CSS3", "Responsive design", "Git", "GitHub", "Postman", "VS Code", "Android Studio"]),
+  ...skills("core", ["Node.js", "Express.js", "REST APIs", "JWT", "Socket.IO", "Caching", "DSA", "OOP", "DBMS", "Operating systems", "Networks"]),
+  ...skills("cloud", ["AWS Amplify", "Vercel", "Render", "MongoDB Atlas", "Neon", "Cloudinary", "ChatGPT", "Gemini", "Claude Code"]),
 ];
 
 /* "big" is what the dial shows, "tick" the small name on its rim. */

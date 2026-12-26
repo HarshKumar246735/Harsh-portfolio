@@ -43,7 +43,7 @@ export const TECH_LOGOS = {
 export const SECTIONS = {
   story: { nav: "Resume", title: "The Full Story", text: "The resume, on one page", tone: "purple", image: object("page-facing-up") },
   moments: { nav: "Moments", title: "Top Moments", text: "Job, degree, certificate", tone: "red", image: object("trophy") },
-  skills: { nav: "Skills", title: "My Skills", text: "6 genres", tone: "blue", image: object("toolbox") },
+  skills: { nav: "Skills", title: "My Skills", text: "9 genres", tone: "blue", image: object("toolbox") },
   projects: { nav: "Originals", title: "My Projects", text: `${PROJECTS.length} live full-stack apps`, tone: "crimson", image: object("clapper-board") },
   about: { nav: "About", title: "About Me", text: "The pilot", tone: "teal", image: PORTRAIT.src },
   experience: { nav: "Journey", title: "My Journey", text: "5 seasons", tone: "amber", image: object("rocket") },
@@ -146,6 +146,11 @@ export const MOMENTS = [
 const everywhere = `All ${PROJECTS.length} Originals`;
 const inProjects = (tech) =>
   PROJECTS.filter((project) => project.tech.includes(tech)).map(({ title }) => title);
+/* "part" is the project's "demo" or "api" address. */
+const hostedOn = (domain, part) => {
+  const titles = PROJECTS.filter((project) => project[part]?.includes(domain)).map(({ title }) => title);
+  return titles.length === PROJECTS.length ? [everywhere] : titles;
+};
 
 export const SKILLS = [
   {
@@ -156,7 +161,6 @@ export const SKILLS = [
     items: [
       { name: "JavaScript", image: logo("javascript"), used: [everywhere, JOB.short] },
       { name: "Python", image: logo("python") },
-      { name: "Java", image: logo("java") },
       { name: "C", image: logo("c") },
       { name: "SQL", image: object("card-file-box") },
     ],
@@ -164,10 +168,11 @@ export const SKILLS = [
   {
     id: "frontend",
     name: "Frontend",
-    note: "Interfaces and the web platform",
+    note: "Interfaces, state and the web platform",
     tone: "blue",
     items: [
       { name: "React.js", image: logo("react"), used: [everywhere, JOB.short] },
+      { name: "Redux", image: logo("redux") },
       { name: "HTML5", image: logo("html5"), used: [everywhere] },
       { name: "CSS3", image: logo("css3"), used: [everywhere] },
       { name: "Responsive Design", image: object("mobile-phone"), used: [everywhere] },
@@ -176,14 +181,25 @@ export const SKILLS = [
   {
     id: "backend",
     name: "Backend",
-    note: "APIs, sessions and live updates",
+    note: "APIs and sessions",
     tone: "green",
     items: [
       { name: "Node.js", image: logo("nodejs"), used: [everywhere, JOB.short] },
       { name: "Express.js", image: logo("express"), used: [everywhere, JOB.short] },
       { name: "REST APIs", image: object("link"), used: [everywhere] },
       { name: "JWT Authentication", image: logo("jwt"), used: [everywhere] },
-      { name: "WebSockets", image: object("high-voltage"), used: inProjects("Socket.IO") },
+    ],
+  },
+  {
+    id: "realtime",
+    name: "Real-Time & Caching",
+    note: "Live updates, and fast reads",
+    tone: "crimson",
+    items: [
+      { name: "Socket.IO", image: logo("socketio"), used: inProjects("Socket.IO") },
+      // FoodRescue's BullMQ queues run on Redis.
+      { name: "Redis", image: logo("redis"), used: inProjects("BullMQ") },
+      { name: "Caching", image: object("high-voltage") },
     ],
   },
   {
@@ -195,6 +211,20 @@ export const SKILLS = [
       { name: "MongoDB", image: logo("mongodb"), used: [everywhere, JOB.short] },
       { name: "MySQL", image: logo("mysql"), used: ["Simplilearn certificate"] },
       { name: "PostgreSQL", image: logo("postgresql") },
+    ],
+  },
+  {
+    id: "cloud",
+    name: "Deployment & Cloud",
+    note: "Where the apps run in production",
+    tone: "blue",
+    items: [
+      { name: "AWS Amplify", image: logo("amplify") },
+      { name: "Vercel", image: logo("vercel"), used: hostedOn("vercel.app", "demo") },
+      { name: "Render", image: logo("render"), used: hostedOn("onrender.com", "api") },
+      { name: "MongoDB Atlas", image: logo("mongodb") },
+      { name: "Neon", image: logo("neon") },
+      { name: "Cloudinary", image: logo("cloudinary") },
     ],
   },
   {
@@ -221,6 +251,17 @@ export const SKILLS = [
       { name: "VS Code", image: logo("vscode") },
       { name: "Postman", image: logo("postman") },
       { name: "Android Studio", image: logo("androidstudio") },
+    ],
+  },
+  {
+    id: "ai",
+    name: "AI Tools",
+    note: "What each one is for",
+    tone: "crimson",
+    items: [
+      { name: "ChatGPT", image: logo("chatgpt"), used: ["Research", "Descriptions", "Planning"] },
+      { name: "Gemini", image: logo("gemini"), used: ["Design", "Images with Nano Banana"] },
+      { name: "Claude Code", image: logo("claude"), used: ["Coding"] },
     ],
   },
 ];
