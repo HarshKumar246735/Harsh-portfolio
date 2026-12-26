@@ -5,7 +5,7 @@ const NODES = [
   {
     title: "PROGRAMMING",
     icon: "🐍",
-    lines: ["Python · C", "JavaScript · SQL"],
+    lines: ["JavaScript · Python", "SQL"],
     status: "ACTIVE",
     position: "md:top-[45px] md:left-5 wide:left-[50px]",
   },
@@ -33,7 +33,7 @@ const NODES = [
   {
     title: "CORE CS",
     icon: "🧠",
-    lines: ["DSA · OOP · DBMS", "Operating Systems"],
+    lines: ["DSA · OOPS · DBMS", "Operating Systems"],
     status: "READY",
     position: "order-2 md:bottom-[75px] md:left-10 wide:left-20",
     glow: "shadow-[0_0_20px_rgba(180,80,255,0.25)]",
@@ -41,7 +41,7 @@ const NODES = [
   {
     title: "TOOLS & IDEs",
     icon: "⌘",
-    lines: ["VS Code · Git · GitHub", "Postman"],
+    lines: ["VS Code · Git · GitHub", "Postman · Swagger UI"],
     status: "ACTIVE",
     position: "order-2 md:right-10 md:bottom-[75px] wide:right-20",
     glow: "shadow-[0_0_20px_rgba(255,130,50,0.2)]",

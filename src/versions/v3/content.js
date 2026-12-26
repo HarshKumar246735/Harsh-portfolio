@@ -140,7 +140,6 @@ export const SKILL_GROUPS = [
 const LOGOS = {
   JavaScript: { file: "javascript" },
   Python: { file: "python" },
-  C: { file: "c" },
   MongoDB: { file: "mongodb" },
   MySQL: { file: "mysql" },
   PostgreSQL: { file: "postgresql" },
@@ -150,6 +149,7 @@ const LOGOS = {
   Git: { file: "git" },
   GitHub: { file: "github", ink: true },
   Postman: { file: "postman" },
+  "Swagger UI": { file: "swagger" },
   "VS Code": { file: "vscode" },
   "Android Studio": { file: "androidstudio" },
   "Node.js": { file: "nodejs" },
@@ -170,9 +170,9 @@ const LOGOS = {
 };
 const skills = (group, names) => names.map((name) => ({ name, group, logo: LOGOS[name] }));
 export const SKILLS = [
-  ...skills("data", ["JavaScript", "Python", "C", "SQL", "MongoDB", "MySQL", "PostgreSQL", "Redis"]),
-  ...skills("front", ["React.js", "Redux", "HTML5", "CSS3", "Responsive design", "Git", "GitHub", "Postman", "VS Code", "Android Studio"]),
-  ...skills("core", ["Node.js", "Express.js", "REST APIs", "JWT", "Socket.IO", "Caching", "DSA", "OOP", "DBMS", "Operating systems", "Networks"]),
+  ...skills("data", ["JavaScript", "Python", "SQL", "MongoDB", "MySQL", "PostgreSQL", "Redis"]),
+  ...skills("front", ["React.js", "Redux", "HTML5", "CSS3", "Responsive design", "Git", "GitHub", "Postman", "Swagger UI", "VS Code", "Android Studio"]),
+  ...skills("core", ["Node.js", "Express.js", "REST APIs", "JWT", "Socket.IO", "Caching", "DSA", "OOPS", "DBMS", "Operating systems", "Networks"]),
   ...skills("cloud", ["AWS Amplify", "Vercel", "Render", "MongoDB Atlas", "Neon", "Cloudinary", "ChatGPT", "Gemini", "Claude Code"]),
 ];
 
