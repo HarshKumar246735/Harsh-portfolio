@@ -80,6 +80,7 @@ export const TECH_STACK = [
   ["GH", "GitHub"],
   ["VS", "VS Code"],
   ["P", "Postman"],
+  ["SW", "Swagger UI"],
   ["RX", "Redux"],
   ["IO", "Socket.IO"],
   ["RD", "Redis"],
@@ -135,7 +136,7 @@ export const FULL_STACK = [
     icon: "⚙",
     title: "Development Tools",
     text: "Tools and workflows used to develop, test, debug and maintain modern web applications.",
-    tags: ["Git", "GitHub", "VS Code", "Postman", "npm", "Chrome DevTools", "REST Client"],
+    tags: ["Git", "GitHub", "VS Code", "Postman", "Swagger UI", "npm", "Chrome DevTools", "REST Client"],
   },
   {
     icon: "✦",

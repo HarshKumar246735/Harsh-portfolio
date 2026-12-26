@@ -161,7 +161,6 @@ export const SKILLS = [
     items: [
       { name: "JavaScript", image: logo("javascript"), used: [everywhere, JOB.short] },
       { name: "Python", image: logo("python") },
-      { name: "C", image: logo("c") },
       { name: "SQL", image: object("card-file-box") },
     ],
   },
@@ -234,7 +233,7 @@ export const SKILLS = [
     tone: "amber",
     items: [
       { name: "Data Structures & Algorithms", image: object("puzzle-piece") },
-      { name: "OOP", image: object("package") },
+      { name: "OOPS", image: object("package") },
       { name: "DBMS", image: object("file-cabinet") },
       { name: "Operating Systems", image: object("desktop-computer") },
       { name: "Computer Networks", image: object("globe-with-meridians") },
@@ -250,6 +249,7 @@ export const SKILLS = [
       { name: "GitHub", image: logo("github"), used: [everywhere] },
       { name: "VS Code", image: logo("vscode") },
       { name: "Postman", image: logo("postman") },
+      { name: "Swagger UI", image: logo("swagger") },
       { name: "Android Studio", image: logo("androidstudio") },
     ],
   },

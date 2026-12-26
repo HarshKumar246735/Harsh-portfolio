@@ -17,7 +17,7 @@ const LOG = [
   "Connecting technologies...",
 ];
 const LAPTOP_TAGS = [
-  { name: "C", position: "top-5 left-0" },
+  { name: "ES6", position: "top-5 left-0" },
   { name: "JS", position: "top-[35px] right-0 [animation-delay:-1s]" },
   { name: "PY", position: "bottom-[30px] left-5 [animation-delay:-2s]" },
   { name: "SQL", position: "right-5 bottom-[45px] [animation-delay:-3s]" },
@@ -162,7 +162,7 @@ function Detail() {
       <div className="mt-[22px]">
         <span className={DETAIL_LABEL}>TECHNOLOGIES</span>
         <div className="flex flex-wrap gap-2 lg:max-xl:justify-center">
-          {["C", "Python", "JavaScript", "SQL"].map((name) => (
+          {["JavaScript", "Python", "SQL"].map((name) => (
             <span
               key={name}
               className="rounded-lg border border-grass/20 bg-grass/8 px-3 py-[7px] text-[11px] text-[#4f741c] transition duration-250 hover:-translate-y-0.5"
