@@ -34,9 +34,16 @@ class Keeper extends Component {
   componentDidUpdate(previous, _state, place) {
     if (previous.version === this.props.version) return;
     /* V1 only lays out its sections as they come near the screen. Finding a
-       place in it needs their real heights (see AgentLayer, which resets this). */
-    document.documentElement.classList.remove("hero-first");
-    document.documentElement.classList.add("full-layout");
+       place in it needs their real heights (see AgentLayer, which resets this).
+       Laying out all of V1 at once is slow, so it is only asked for when there
+       is a place to find, and only while V1 is the design on screen: a class
+       left behind would make V1 lay out everything the next time it opens. */
+    const root = document.documentElement;
+    root.classList.remove("hero-first");
+    root.classList.toggle(
+      "full-layout",
+      Boolean(place) && Boolean(document.querySelector("[data-agent-root]"))
+    );
     if (!place) return;
 
     const sections = readSections();
