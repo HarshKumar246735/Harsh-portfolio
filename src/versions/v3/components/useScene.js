@@ -67,7 +67,7 @@ function play(section, direct, report) {
 export default function useScene(direct, report) {
   const ref = useRef(null);
 
-  /* Before paint, and before KeepPlace looks for the reader's place. */
+  /* Before paint, and before StartAtTop scrolls a new design to its start. */
   useLayoutEffect(() => {
     const section = ref.current;
     const watcher = new IntersectionObserver(([{ isIntersecting }]) =>

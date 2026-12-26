@@ -1,4 +1,4 @@
-import KeepPlace from "@/shared/components/KeepPlace";
+import StartAtTop from "@/shared/components/StartAtTop";
 import VersionSwitcher from "@/shared/components/VersionSwitcher";
 
 /* Stays mounted while the design below it changes. */
@@ -7,7 +7,7 @@ export default function PortfolioLayout({ children }) {
     <>
       <VersionSwitcher />
       {children}
-      <KeepPlace />
+      <StartAtTop />
     </>
   );
 }

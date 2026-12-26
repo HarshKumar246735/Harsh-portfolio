@@ -37,15 +37,14 @@ For a new design, V2 for example:
    `{ id: 2, name: "Name of the design", swatch: ["#background", "#accent"] }`
 4. Restart `npm run dev`, because `next.config.mjs` reads the registry.
 
-The switcher, `/portfolio?v=2` and back/forward then work. Things to know:
+The switcher, the address `/v/2` and back/forward then work. Older `?v=2`
+links are redirected there. Things to know:
 
 - Keep styles in a CSS module. The base styles in `globals.css` are in a layer,
   so the module's rules win over them.
 - To place and color the switcher for the design, set the `--switcher-*`
   variables on `body:has(.root)` in that module (see `globals.css`).
-- Switching keeps the reader in the same section if both designs have a
-  `<section id="…">` with the same id inside `<main>`. Otherwise the design opens
-  at the top.
+- Every switch opens the new design at the top (see `StartAtTop`).
 
 ## Build animation
 

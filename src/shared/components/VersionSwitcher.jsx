@@ -9,14 +9,12 @@ import {
   ViewTransition,
 } from "react";
 import { useRouter, useSelectedLayoutSegments } from "next/navigation";
-import { DEFAULT_VERSION, VERSIONS, versionFromSearch } from "@/versions/registry.mjs";
-
-/* The current address with another version; the rest of the query is kept. */
-function versionHref(id) {
-  const query = new URLSearchParams(window.location.search);
-  query.set("v", id);
-  return `${window.location.pathname}?${query}`;
-}
+import {
+  DEFAULT_VERSION,
+  VERSIONS,
+  versionFromPath,
+  versionHref,
+} from "@/versions/registry.mjs";
 
 /* The version on screen: /v/3 below this layout, or nothing for the default. */
 export function useVersion() {
@@ -68,10 +66,10 @@ export default function VersionSwitcher() {
   }, []);
 
   /* A click on a #link makes a history entry the router does not know, and it
-     ignores going back to one. If that entry has another ?v=, load it here. */
+     ignores going back to one. If that entry shows another design, load it. */
   useEffect(() => {
     const onPopState = (event) => {
-      if (event.state || versionFromSearch(window.location.search) === version) return;
+      if (event.state || versionFromPath(window.location.pathname) === version) return;
       router.replace(window.location.href, { scroll: false });
     };
     window.addEventListener("popstate", onPopState);
@@ -111,6 +109,7 @@ export default function VersionSwitcher() {
     if (id === shown) return;
     startTransition(() => {
       setShown(id);
+      /* StartAtTop scrolls once the new design is in place. */
       router.push(versionHref(id), { scroll: false });
     });
   };
@@ -213,7 +212,7 @@ export default function VersionSwitcher() {
                 ref={(element) => {
                   optionRefs.current[index] = element;
                 }}
-                href={`?v=${id}`}
+                href={versionHref(id)}
                 role="menuitemradio"
                 aria-checked={id === shown}
                 tabIndex={-1}

@@ -30,18 +30,22 @@ const AGENTS = [
 /* Every block the cursors build. All text inside a block is written. */
 const BLOCKS = "[data-build]";
 
-/* Timing of one block, in milliseconds. The steps overlap: writing starts
-   while the box is still opening. */
-const DRAW = 220;
-const WRITE_AT = 60;
-const FADE = 140;
-const PER_LETTER = 5;
-const MAX_WAIT = 150; /* with no cursor free by then, a block just fades in */
-const AHEAD = 100; /* px below the screen where building already starts */
+/* Timing of one block, in milliseconds. Slow enough to watch: the box opens,
+   then the text is typed in behind the cursor. */
+const DRAW = 380;
+const WRITE_AT = 260;
+const FADE = 320;
+const PER_LETTER = 16;
+const SHORTEST = 500;
+const LONGEST = 2400;
+const MAX_WAIT = 3000; /* with no cursor free by then, a block just fades in */
+/* A block is built once this much of the screen is above its top, so the
+   building is seen rather than done below the screen. */
+const IN_VIEW = "0px 0px -12% 0px";
+const AHEAD = 100; /* px around the screen where sections keep animating */
 
 const clamp = (min, max, value) => Math.min(max, Math.max(min, value));
 const easeOut = (t) => 1 - (1 - t) ** 3;
-const easeInOut = (t) => (1 - Math.cos(Math.PI * t)) / 2;
 
 /* The server cannot know the preference, so it renders without agents. */
 const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
@@ -157,8 +161,16 @@ function manageSections() {
     waiting = sections.filter(({ id }) => id !== "home");
     timer = setTimeout(step, delay);
   };
-  /* Navigation needs the real positions straight away. */
-  const measureNow = () => {
+  /* Navigation needs the real positions straight away. Laying out every
+     section is slow, so only a jump does it: a #link, or a key that scrolls
+     far. Any other click or key is left alone. */
+  const JUMP_KEYS = ["End", "PageDown", "Tab"];
+  const measureNow = (event) => {
+    const jump =
+      event.type === "keydown"
+        ? JUMP_KEYS.includes(event.key)
+        : event.target.closest?.('a[href^="#"]');
+    if (!jump) return;
     root.classList.remove("hero-first");
     if (waiting.length) root.classList.add("full-layout");
   };
@@ -262,7 +274,13 @@ function startAgents(layer) {
     agent.wandering = false;
     agent.cursor.style.transition = "none";
     moveCursor(agent);
-    agent.job = { block, writer, length, clock: 0, time: clamp(180, 550, length * PER_LETTER) };
+    agent.job = {
+      block,
+      writer,
+      length,
+      clock: 0,
+      time: clamp(SHORTEST, LONGEST, length * PER_LETTER),
+    };
     agent.tag.textContent = `${agent.name} · ${length ? "writing" : "placing"}`;
     agent.cursor.dataset.working = "";
     block.dataset.agent = "active";
@@ -320,12 +338,15 @@ function startAgents(layer) {
     if (waiting.length) agents.forEach(locate);
     const views = agents.map(({ job }) => {
       if (!job) return null;
-      job.clock += delta;
       const rect = job.block.getBoundingClientRect();
-      const gone = rect.bottom < 0 || rect.top > innerHeight + AHEAD;
+      /* Scrolled back above it: the work waits until it is seen again.
+         Scrolled past it: it is finished at once. */
+      if (rect.top < innerHeight) job.clock += delta;
+      const gone = rect.bottom < 0;
       const written = clamp(0, 1, (job.clock - WRITE_AT) / job.time);
       const fade = clamp(0, 1, (job.clock - WRITE_AT - job.time) / FADE);
-      const index = Math.round(job.length * easeInOut(written));
+      /* Typed at an even pace, like someone at a keyboard. */
+      const index = Math.round(job.length * written);
       return {
         rect,
         index,
@@ -380,7 +401,7 @@ function startAgents(layer) {
       });
       if (queue.length) wake();
     },
-    { rootMargin: `0px 0px ${AHEAD}px 0px` }
+    { rootMargin: IN_VIEW }
   );
 
   /* Keyboard users must never land on something that is still hidden. */
