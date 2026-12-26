@@ -4,7 +4,6 @@ export const metadata = {
   title: "Harsh Kumar | React & Full Stack Developer",
   description:
     "Portfolio of Harsh Kumar, a React and full stack developer building modern, responsive and user-friendly web applications.",
-  icons: { icon: "/favicon.svg" },
 };
 
 export const viewport = {
