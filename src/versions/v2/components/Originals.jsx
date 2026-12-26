@@ -18,8 +18,7 @@ function usePinnedTrack() {
   const section = useRef(null);
   const track = useRef(null);
 
-  /* Before paint, so the section has its full height when KeepPlace looks for
-     the reader's place in this design. */
+  /* Before paint, so the section has its full height from the first frame. */
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add(PINNED, () => {

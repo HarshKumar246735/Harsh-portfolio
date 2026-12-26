@@ -77,14 +77,14 @@ export const SCREENINGS = [
     title: "The Series",
     kind: "portfolio design",
     text: "This portfolio as a streaming service, with profiles, seasons and episodes.",
-    link: { href: "?v=2", label: "Open this design" },
+    link: { href: "/v/2", label: "Open this design" },
   },
   {
     id: "v1",
     title: "Gasp Cursor",
     kind: "portfolio design",
     text: "The first design of this portfolio, assembled on screen by small working cursors.",
-    link: { href: "?v=1", label: "Open this design" },
+    link: { href: "/", label: "Open this design" },
   },
 ].filter(({ id }) => PAGES[id]);
 
@@ -139,7 +139,6 @@ export const SKILL_GROUPS = [
 const LOGOS = {
   JavaScript: { file: "javascript" },
   Python: { file: "python" },
-  Java: { file: "java" },
   C: { file: "c" },
   MongoDB: { file: "mongodb" },
   MySQL: { file: "mysql" },
@@ -158,7 +157,7 @@ const LOGOS = {
 };
 const skills = (group, names) => names.map((name) => ({ name, group, logo: LOGOS[name] }));
 export const SKILLS = [
-  ...skills("data", ["JavaScript", "Python", "Java", "C", "SQL", "MongoDB", "MySQL", "PostgreSQL"]),
+  ...skills("data", ["JavaScript", "Python", "C", "SQL", "MongoDB", "MySQL", "PostgreSQL"]),
   ...skills("front", ["React.js", "HTML5", "CSS3", "Responsive design", "Git", "GitHub", "Postman", "VS Code", "Android Studio"]),
   ...skills("core", ["Node.js", "Express.js", "REST APIs", "JWT", "WebSockets", "DSA", "OOP", "DBMS", "Operating systems", "Networks"]),
 ];

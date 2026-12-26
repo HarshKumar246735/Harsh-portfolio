@@ -36,8 +36,11 @@ function Background() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-1 overflow-hidden bg-panel"
     >
-      <div className="absolute -top-[250px] left-[35%] size-[500px] animate-drift rounded-full bg-[#8ec62d]/12 blur-[90px]" />
-      <div className="absolute top-[10%] -left-[200px] size-[350px] animate-drift rounded-full bg-[#8ec62d]/8 blur-[90px]" />
+      {/* Soft glows. Gradients rather than blurred circles: a blur would be
+          painted again on every frame of the drift. Each box is 180px larger
+          on every side, the reach of the blur it replaces. */}
+      <div className="absolute -top-[430px] left-[calc(35%-180px)] size-[860px] animate-drift bg-[radial-gradient(closest-side,rgb(142_198_45/0.12)_30%,transparent)]" />
+      <div className="absolute top-[calc(10%-180px)] -left-[380px] size-[710px] animate-drift bg-[radial-gradient(closest-side,rgb(142_198_45/0.08)_25%,transparent)]" />
       {PARTICLES.map((position) => (
         <span
           key={position}
