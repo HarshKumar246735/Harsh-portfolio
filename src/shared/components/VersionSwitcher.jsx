@@ -36,6 +36,30 @@ export default function VersionSwitcher() {
   const optionRefs = useRef([]);
   const current = VERSIONS.find(({ id }) => id === shown);
 
+  /* Every design is a small static page, so all of them are fetched (data,
+     scripts, styles and fonts) once this one has loaded and the browser is
+     idle. A switch then only has to draw the new design. Hovering an option
+     still fetches it straight away (see prefetch below). */
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+    const idle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 1500));
+    const cancel = window.cancelIdleCallback ?? clearTimeout;
+    let handle = 0;
+    const fetchAll = () => {
+      handle = idle(
+        () =>
+          VERSIONS.forEach(({ id }) => id !== version && router.prefetch(versionHref(id))),
+        { timeout: 4000 }
+      );
+    };
+    if (document.readyState === "complete") fetchAll();
+    else window.addEventListener("load", fetchAll, { once: true });
+    return () => {
+      window.removeEventListener("load", fetchAll);
+      cancel(handle);
+    };
+  }, [router, version]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
